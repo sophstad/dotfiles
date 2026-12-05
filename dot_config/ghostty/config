@@ -3,4 +3,7 @@ font-family = "InputMono"
 mouse-hide-while-typing = true
 theme = "Tomorrow Night"
 unfocused-split-opacity = 0.45
+background-opacity-cells = true
+background-opacity = 0.85
+background-blur = macos-glass-regular
 window-save-state = always

@@ -28,3 +28,7 @@
 	autoSetupRemote = true
 [init]
 	defaultBranch = main
+{{- if eq .profile "work" }}
+[commit]
+	gpgsign = true
+{{- end }}

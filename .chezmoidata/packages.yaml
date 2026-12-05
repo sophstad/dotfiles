@@ -15,8 +15,15 @@ packages:
         - tree-sitter-cli
         - zsh-syntax-highlighting
       work:
+        - awscli
+        - drone-cli
         - go
+        - helm
+        - jq
+        - kubectl
+        - mkcert
         - mongodb-community
+        - nss
         - pyenv
     casks:
       common:
