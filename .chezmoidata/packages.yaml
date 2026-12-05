@@ -1,0 +1,35 @@
+packages:
+  darwin:
+    taps:
+      - mongodb/brew
+    brews:
+      common:
+        - fd
+        - fzf
+        - gh
+        - gpg
+        - neovim
+        - opencode
+        - ripgrep
+        - the_silver_searcher
+        - tree-sitter-cli
+        - zsh-syntax-highlighting
+      work:
+        - go
+        - mongodb-community
+        - pyenv
+    casks:
+      common:
+        - dropbox
+        - figma
+        - firefox
+        - ghostty
+        - rex-app
+        - spotify
+        - sublime-text
+      personal:
+        - notion
+      work:
+        - aws-vault
+        - mongodb-compass
+        - visual-studio-code

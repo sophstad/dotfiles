@@ -1,0 +1,31 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+set -euo pipefail
+
+brew bundle --file=/dev/stdin <<EOF
+cask_args appdir: '/Applications'
+
+{{ range .packages.darwin.brews.common -}}
+brew {{ . | quote }}
+{{ end -}}
+{{ range .packages.darwin.casks.common -}}
+cask {{ . | quote }}
+{{ end -}}
+{{ if eq .profile "personal" -}}
+{{ range .packages.darwin.casks.personal -}}
+cask {{ . | quote }}
+{{ end -}}
+{{ end -}}
+{{ if eq .profile "work" -}}
+{{ range .packages.darwin.taps -}}
+tap {{ . | quote }}
+{{ end -}}
+{{ range .packages.darwin.brews.work -}}
+brew {{ . | quote }}
+{{ end -}}
+{{ range .packages.darwin.casks.work -}}
+cask {{ . | quote }}
+{{ end -}}
+{{ end -}}
+EOF
+{{ end -}}

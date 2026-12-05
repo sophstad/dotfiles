@@ -1,0 +1,16 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+set -euo pipefail
+
+if ! command -v mole >/dev/null 2>&1; then
+  echo "mole not found; skipping mole setup" >&2
+  exit 0
+fi
+
+# Generate static zsh completion once
+mkdir -p "$HOME/.config/zsh/completions"
+mole completion zsh > "$HOME/.config/zsh/completions/_mole"
+
+# Enable Touch ID for sudo (prompts for password)
+mole touchid enable
+{{ end -}}

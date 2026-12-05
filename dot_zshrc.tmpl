@@ -1,3 +1,46 @@
+# Theme
+source "$HOME/.config/zsh/apple.zsh-theme"
+
+# Syntax highlighting (brew install zsh-syntax-highlighting)
+source "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+
+################################################################################
+#                                 ZSH config                                   #
+################################################################################
+
+# enable vim keybindings in the shell
+bindkey -v
+
+# enable reverse search
+bindkey '^R' history-incremental-search-backward
+
+# don't save to zsh history if suffixed with a space
+setopt HIST_IGNORE_SPACE
+
+# Completions
+fpath=("$HOME/.config/zsh/completions" $fpath)
+autoload -Uz compinit && compinit
+
+################################################################################
+#                                 environment                                  #
+################################################################################
+
+export EDITOR="nvim"
+export VISUAL="nvim"
+export GPG_TTY=$(tty)
+
+################################################################################
+#                                 aliases                                      #
+################################################################################
+
+alias l="ls -alF"
+alias pubkey="cat ~/.ssh/id_rsa.pub | pbcopy && echo '=> Public key copied to pasteboard.'"
+
+################################################################################
+#                                 work config                                  #
+################################################################################
+{{ if eq .profile "work" -}}
+
 ################################################################################
 #                                 Go                                           #
 ################################################################################
@@ -64,3 +107,12 @@ start-mongodb() {
 
 aggo() { ag --go $* }
 aggot() { ag --file-search-regex=".*_test.go" $* }
+{{ end -}}
+
+# pnpm
+export PNPM_HOME="$HOME/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
