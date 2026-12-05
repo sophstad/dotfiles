@@ -1,9 +1,11 @@
+[user]
+	email = {{ .email }}
+{{- if .name }}
+	name = {{ .name }}
+{{- end }}
 [alias]
 	co = checkout
-	promote = !$ZSH/bin/git-promote
-	wtf     = !$ZSH/bin/git-wtf
-	rank-contributors = !$ZSH/bin/git-rank-contributors
-	count   = !git shortlog -sn
+	count = !git shortlog -sn
 [color]
 	diff = auto
 	status = auto

@@ -1,8 +1,0 @@
-tap 'mongodb/brew'
-
-brew 'go'
-brew 'mongodb-community'
-brew 'pyenv'
-
-cask 'aws-vault'
-cask 'mongodb-compass'
