@@ -1,0 +1,11 @@
+{
+  "__v": 1,
+  // Docs: https://github.com/10gen/grove-gateway-opencode-plugin#configuration
+  "enabled": true,
+  "providers": {
+    "openai": true,
+    "misc": true,
+    "anthropic": true
+  },
+  "allowProviders": ["github-copilot", "fireworks-ai"]
+}

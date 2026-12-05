@@ -1,0 +1,26 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json"{{- if eq .profile "work" }},
+  "model": "ai-gateway-openai/gpt-6-luna",
+  "mcp": {
+    "servers": {
+      "glean": {
+        "type": "remote",
+        "url": "https://mongodb-be.glean.com/mcp/default",
+        "pool": true
+      },
+      "devprod-mcp": {
+        "type": "remote",
+        "url": "https://devprod-mcp-gateway.corp.mongodb.com/mcp",
+        "pool": true
+      },
+      "honeycomb": {
+        "type": "remote",
+        "url": "https://mcp.honeycomb.io/mcp",
+        "pool": true
+      }
+    }
+  },
+  "plugins": [
+    "@10gen/opencode-otel-plugin@0.2.2"
+  ]{{- end }}
+}
