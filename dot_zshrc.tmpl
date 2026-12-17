@@ -98,9 +98,10 @@ alias cdu='cd ~/evergreen-ci/ui'
 #                                 MongoDB                                      #
 ################################################################################
 
-start-mongodb() {
-  mongod --dbpath ~/mdbData --replSet rs0 --fork --logpath ~/mdbData/log
+start-mongodb(){
+	mongod --dbpath ~/mdbData --replSet rs0 --logpath ~/mdbData/log >/dev/null &
 }
+
 
 ################################################################################
 #                                 Go file search                               #
@@ -111,9 +112,9 @@ aggot() { ag --file-search-regex=".*_test.go" $* }
 {{ end -}}
 
 # pnpm
-export PNPM_HOME="$HOME/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
+# export PNPM_HOME="$HOME/Library/pnpm"
+# case ":$PATH:" in
+  # *":$PNPM_HOME:"*) ;;
+  # *) export PATH="$PNPM_HOME:$PATH" ;;
+# esac
 # pnpm end
