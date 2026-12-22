@@ -4,13 +4,13 @@ packages:
       - mongodb/brew
     brews:
       common:
+        - anomalyco/tap/opencode-v2
         - fd
         - fzf
         - gh
         - gpg
         - mole
         - neovim
-        - opencode
         - ripgrep
         - the_silver_searcher
         - tree-sitter-cli
@@ -32,6 +32,7 @@ packages:
         - figma
         - firefox
         - ghostty
+        - opencode-desktop
         - rex-app
         - spotify
         - sublime-text
